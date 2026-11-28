@@ -88,6 +88,18 @@ def vertical_lines_non_transparent(image, color, line_thickness=1):
                         new_image.putpixel((x + t, y), color)
     return new_image
 
+def horizontal_lines_non_transparent(image, color, line_thickness=1):
+    width, height = image.size
+    new_image = Image.new("RGBA", (width, height), (0, 0, 0, 0))  # Create a new transparent image
+    for y in range(0, height, line_thickness * 2):
+        for x in range(width):
+            for t in range(line_thickness):
+                if y + t < height:
+                    pixel = image.getpixel((x, y + t))
+                    if pixel[3] != 0:  # Check if the pixel is not transparent
+                        new_image.putpixel((x, y + t), color)
+    return new_image
+
 def overlay_image(base_image, overlay_image, position=(0, 0)):
     base_image.paste(overlay_image, position, overlay_image.convert('RGBA'))
     return base_image
