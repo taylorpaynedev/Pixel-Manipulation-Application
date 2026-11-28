@@ -76,7 +76,6 @@ def toBinaryImageArray(images, threshold=128):
         binary_images.append(binary_image)
     return binary_images
 
-# Make a function that will only display the lines of the image that are not already transparent. The function should take in an image and a color, and it should return a new image that only contains the lines of the original image that are not already transparent. The function should also take in a line thickness parameter, which will determine how thick the lines are.
 def vertical_lines_non_transparent(image, color, line_thickness=1):
     width, height = image.size
     new_image = Image.new("RGBA", (width, height), (0, 0, 0, 0))  # Create a new transparent image
